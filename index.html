@@ -9,8 +9,11 @@
   body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--texto);background:#fff;margin:0;line-height:1.7}
   .wrap{max-width:720px;margin:0 auto;padding:32px 20px}
   h1{font-size:1.8rem;color:var(--indigo);margin-bottom:4px}
-  .vigencia{color:#6B7280;font-size:.9rem;margin-bottom:32px}
+  .vigencia{color:#6B7280;font-size:.9rem;margin-bottom:24px}
   .vigencia a{color:inherit}
+  .langbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:16px}
+  .langbar button{font:inherit;font-size:.85rem;padding:4px 14px;border-radius:999px;border:1px solid #E5E7EB;background:#fff;color:var(--texto);cursor:pointer}
+  .langbar button.active{background:var(--indigo);border-color:var(--indigo);color:#fff}
   h2{font-size:1.15rem;margin-top:28px;color:var(--indigo);border-bottom:2px solid var(--gold);padding-bottom:6px}
   p,li{font-size:1rem}
   ul{padding-left:20px}
@@ -19,46 +22,150 @@
 </head>
 <body>
 <div class="wrap">
-<h1>Tabli — Política de privacidad</h1>
-<p class="vigencia">Vigente desde el 14 de diciembre de 2026 · Responsable: gs0ciety inc · Contacto: <a href="mailto:gs0ciety.inc@gmail.com">gs0ciety.inc@gmail.com</a></p>
-
-<h2>Resumen en una frase</h2>
-<p>Tabli no recopila, no envía ni comparte ningún dato personal o de salud: todo lo que cargás (medicamentos, horarios, usuarios e historial) se guarda únicamente en tu propio teléfono.</p>
-
-<h2>Datos que guarda la app</h2>
-<p>Tabli funciona 100% sin internet y no tiene cuentas, registro ni publicidades. Estos datos se guardan solo en el almacenamiento local del dispositivo:</p>
-<ul>
-<li>Usuarios que creás dentro de la app (nombre).</li>
-<li>Medicamentos, dosis y horarios que vos o quien te cuida carga.</li>
-<li>Historial de tomas: qué se tomó, cuándo y qué quedó pendiente.</li>
-</ul>
-<p>Ningún dato sale del teléfono: no hay servidores, analítica ni ningún tercero involucrado.</p>
-
-<h2>Permisos de Android que usa la app</h2>
-<ul>
-<li><strong>Notificaciones</strong> (POST_NOTIFICATIONS): mostrar el aviso de cada toma.</li>
-<li><strong>Alarma exacta</strong> (SCHEDULE_EXACT_ALARM): que el aviso suene a la hora exacta programada.</li>
-<li><strong>Arranque del teléfono</strong> (RECEIVE_BOOT_COMPLETED): reprogramar los avisos cuando reiniciás el teléfono.</li>
-<li><strong>Vibración</strong> (VIBRATE): vibrar al avisar.</li>
-<li><strong>Mantener activo</strong> (WAKE_LOCK): permitir que el aviso se dispare con la pantalla apagada.</li>
-<li><strong>Pantalla completa</strong> (USE_FULL_SCREEN_INTENT): mostrar el aviso a pantalla completa con el teléfono bloqueado.</li>
-<li><strong>Sobre otras apps</strong> (SYSTEM_ALERT_WINDOW): mostrar el aviso aunque estés usando otra aplicación.</li>
-</ul>
-<p>Ninguno de estos permisos le da a nadie acceso a tus datos: sirven para que los avisos funcionen.</p>
-
-<h2>Cómo borrar tus datos</h2>
-<p>Al desinstalar Tabli se borra automáticamente todo lo guardado en el teléfono: no hace falta pedir nada a nadie porque nunca hubo nada en otro lado.</p>
-
-<h2>Menores</h2>
-<p>Tabli no está dirigida a niños ni adolescentes menores de 13 años. Está pensada para adultos, en particular personas mayores, y puede ser configurada por una persona cuidadora.</p>
-
-<h2>Aviso médico</h2>
-<p>Tabli es un recordatorio de tomas gestionado por el usuario. No es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna condición médica. No reemplaza el consejo de tu médico, farmacéutico u otro profesional de salud: consultá siempre con un profesional ante cualquier duda sobre tu medicación, y ante una emergencia llamá a los servicios de emergencia de tu país.</p>
-
-<h2>Cambios de esta política</h2>
-<p>Si esta política cambia, la versión actualizada va a estar siempre en esta misma página con su nueva fecha de vigencia.</p>
-
-<footer>Tabli · gs0ciety · Última actualización: 14 de diciembre de 2026</footer>
+<div class="langbar">
+  <button type="button" data-lang="es" class="active">Español</button>
+  <button type="button" data-lang="en">English</button>
 </div>
+<h1 id="t-title">Tabli — Política de privacidad</h1>
+<p class="vigencia" id="t-vigencia">Vigente desde el 14 de diciembre de 2026 · Responsable: gs0ciety inc · Contacto: <a href="mailto:gs0ciety.inc@gmail.com">gs0ciety.inc@gmail.com</a></p>
+
+<h2 id="t-h-resumen">Resumen en una frase</h2>
+<p id="t-p-resumen">Tabli no recopila, no envía ni comparte ningún dato personal o de salud: todo lo que cargás (medicamentos, horarios, usuarios e historial) se guarda únicamente en tu propio teléfono.</p>
+
+<h2 id="t-h-datos">Datos que guarda la app</h2>
+<p id="t-p-datos">Tabli funciona 100% sin internet y no tiene cuentas, registro ni publicidades. Estos datos se guardan solo en el almacenamiento local del dispositivo:</p>
+<ul>
+  <li id="t-li-1">Usuarios que creás dentro de la app (nombre).</li>
+  <li id="t-li-2">Medicamentos, dosis y horarios que vos o quien te cuida carga.</li>
+  <li id="t-li-3">Historial de tomas: qué se tomó, cuándo y qué quedó pendiente.</li>
+</ul>
+<p id="t-p-nada">Ningún dato sale del teléfono: no hay servidores, analítica ni ningún tercero involucrado.</p>
+
+<h2 id="t-h-permisos">Permisos de Android que usa la app</h2>
+<ul>
+  <li id="t-perm-1"><strong>Notificaciones</strong> (POST_NOTIFICATIONS): mostrar el aviso de cada toma.</li>
+  <li id="t-perm-2"><strong>Alarma exacta</strong> (SCHEDULE_EXACT_ALARM): que el aviso suene a la hora exacta programada.</li>
+  <li id="t-perm-3"><strong>Arranque del teléfono</strong> (RECEIVE_BOOT_COMPLETED): reprogramar los avisos cuando reiniciás el teléfono.</li>
+  <li id="t-perm-4"><strong>Vibración</strong> (VIBRATE): vibrar al avisar.</li>
+  <li id="t-perm-5"><strong>Mantener activo</strong> (WAKE_LOCK): permitir que el aviso se dispare con la pantalla apagada.</li>
+  <li id="t-perm-6"><strong>Pantalla completa</strong> (USE_FULL_SCREEN_INTENT): mostrar el aviso a pantalla completa con el teléfono bloqueado.</li>
+  <li id="t-perm-7"><strong>Sobre otras apps</strong> (SYSTEM_ALERT_WINDOW): mostrar el aviso aunque estés usando otra aplicación.</li>
+</ul>
+<p id="t-p-permnota">Ninguno de estos permisos le da a nadie acceso a tus datos: sirven para que los avisos funcionen.</p>
+
+<h2 id="t-h-borrado">Cómo borrar tus datos</h2>
+<p id="t-p-borrado">Al desinstalar Tabli se borra automáticamente todo lo guardado en el teléfono: no hace falta pedir nada a nadie porque nunca hubo nada en otro lado.</p>
+
+<h2 id="t-h-menores">Menores</h2>
+<p id="t-p-menores">Tabli no está dirigida a niños ni adolescentes menores de 13 años. Está pensada para adultos, en particular personas mayores, y puede ser configurada por una persona cuidadora.</p>
+
+<h2 id="t-h-medico">Aviso médico</h2>
+<p id="t-p-medico">Tabli es un recordatorio de tomas gestionado por el usuario. No es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna condición médica. No reemplaza el consejo de tu médico, farmacéutico u otro profesional de salud: consultá siempre con un profesional ante cualquier duda sobre tu medicación, y ante una emergencia llamá a los servicios de emergencia de tu país.</p>
+
+<h2 id="t-h-cambios">Cambios de esta política</h2>
+<p id="t-p-cambios">Si esta política cambia, la versión actualizada va a estar siempre en esta misma página con su nueva fecha de vigencia.</p>
+
+<footer id="t-footer">Tabli · gs0ciety · Última actualización: 14 de diciembre de 2026</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var LANGS = {
+    es: {
+      title: "Tabli — Política de privacidad",
+      vigencia: 'Vigente desde el 14 de diciembre de 2026 · Responsable: gs0ciety inc · Contacto: <a href="mailto:gs0ciety.inc@gmail.com">gs0ciety.inc@gmail.com</a>',
+      "h-resumen": "Resumen en una frase",
+      "p-resumen": "Tabli no recopila, no envía ni comparte ningún dato personal o de salud: todo lo que cargás (medicamentos, horarios, usuarios e historial) se guarda únicamente en tu propio teléfono.",
+      "h-datos": "Datos que guarda la app",
+      "p-datos": "Tabli funciona 100% sin internet y no tiene cuentas, registro ni publicidades. Estos datos se guardan solo en el almacenamiento local del dispositivo:",
+      "li-1": "Usuarios que creás dentro de la app (nombre).",
+      "li-2": "Medicamentos, dosis y horarios que vos o quien te cuida carga.",
+      "li-3": "Historial de tomas: qué se tomó, cuándo y qué quedó pendiente.",
+      "p-nada": "Ningún dato sale del teléfono: no hay servidores, analítica ni ningún tercero involucrado.",
+      "h-permisos": "Permisos de Android que usa la app",
+      "perm-1": "<strong>Notificaciones</strong> (POST_NOTIFICATIONS): mostrar el aviso de cada toma.",
+      "perm-2": "<strong>Alarma exacta</strong> (SCHEDULE_EXACT_ALARM): que el aviso suene a la hora exacta programada.",
+      "perm-3": "<strong>Arranque del teléfono</strong> (RECEIVE_BOOT_COMPLETED): reprogramar los avisos cuando reiniciás el teléfono.",
+      "perm-4": "<strong>Vibración</strong> (VIBRATE): vibrar al avisar.",
+      "perm-5": "<strong>Mantener activo</strong> (WAKE_LOCK): permitir que el aviso se dispare con la pantalla apagada.",
+      "perm-6": "<strong>Pantalla completa</strong> (USE_FULL_SCREEN_INTENT): mostrar el aviso a pantalla completa con el teléfono bloqueado.",
+      "perm-7": "<strong>Sobre otras apps</strong> (SYSTEM_ALERT_WINDOW): mostrar el aviso aunque estés usando otra aplicación.",
+      "p-permnota": "Ninguno de estos permisos le da a nadie acceso a tus datos: sirven para que los avisos funcionen.",
+      "h-borrado": "Cómo borrar tus datos",
+      "p-borrado": "Al desinstalar Tabli se borra automáticamente todo lo guardado en el teléfono: no hace falta pedir nada a nadie porque nunca hubo nada en otro lado.",
+      "h-menores": "Menores",
+      "p-menores": "Tabli no está dirigida a niños ni adolescentes menores de 13 años. Está pensada para adultos, en particular personas mayores, y puede ser configurada por una persona cuidadora.",
+      "h-medico": "Aviso médico",
+      "p-medico": "Tabli es un recordatorio de tomas gestionado por el usuario. No es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna condición médica. No reemplaza el consejo de tu médico, farmacéutico u otro profesional de salud: consultá siempre con un profesional ante cualquier duda sobre tu medicación, y ante una emergencia llamá a los servicios de emergencia de tu país.",
+      "h-cambios": "Cambios de esta política",
+      "p-cambios": "Si esta política cambia, la versión actualizada va a estar siempre en esta misma página con su nueva fecha de vigencia.",
+      footer: "Tabli · gs0ciety · Última actualización: 14 de diciembre de 2026"
+    },
+    en: {
+      title: "Tabli — Privacy Policy",
+      vigencia: 'Effective as of December 14, 2026 · Maintained by: gs0ciety inc · Contact: <a href="mailto:gs0ciety.inc@gmail.com">gs0ciety.inc@gmail.com</a>',
+      "h-resumen": "In one sentence",
+      "p-resumen": "Tabli does not collect, send, or share any personal or health data: everything you enter (medications, schedules, users, and history) is stored only on your own phone.",
+      "h-datos": "Data the app stores",
+      "p-datos": "Tabli works 100% offline and has no accounts, sign-up, or ads. The following data is stored only on the device local storage:",
+      "li-1": "Users you create inside the app (name).",
+      "li-2": "Medications, doses, and schedules entered by you or your caregiver.",
+      "li-3": "Intake history: what was taken, when, and what is still pending.",
+      "p-nada": "Nothing ever leaves your phone: there are no servers, analytics, or any third party involved.",
+      "h-permisos": "Android permissions the app uses",
+      "perm-1": "<strong>Notifications</strong> (POST_NOTIFICATIONS): show each dose reminder.",
+      "perm-2": "<strong>Exact alarm</strong> (SCHEDULE_EXACT_ALARM): make the reminder ring at the exact scheduled time.",
+      "perm-3": "<strong>Phone startup</strong> (RECEIVE_BOOT_COMPLETED): reschedule reminders after you restart your phone.",
+      "perm-4": "<strong>Vibration</strong> (VIBRATE): vibrate when reminding.",
+      "perm-5": "<strong>Keep awake</strong> (WAKE_LOCK): let the reminder fire while the screen is off.",
+      "perm-6": "<strong>Full screen</strong> (USE_FULL_SCREEN_INTENT): show the reminder full screen while the phone is locked.",
+      "perm-7": "<strong>Over other apps</strong> (SYSTEM_ALERT_WINDOW): show the reminder even while you are using another app.",
+      "p-permnota": "None of these permissions gives anyone access to your data: they exist so the reminders work.",
+      "h-borrado": "How to delete your data",
+      "p-borrado": "Uninstalling Tabli automatically deletes everything stored on the phone: there is nothing to request from anyone, because nothing was ever stored anywhere else.",
+      "h-menores": "Children",
+      "p-menores": "Tabli is not directed at children or teenagers under 13. It is designed for adults, especially older adults, and it can be set up by a caregiver.",
+      "h-medico": "Medical notice",
+      "p-medico": "Tabli is a user-managed medication reminder. It is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. It does not replace advice from your doctor, pharmacist, or other healthcare professional: always consult a healthcare professional with any questions about your medication, and in an emergency call your local emergency services.",
+      "h-cambios": "Changes to this policy",
+      "p-cambios": "If this policy changes, the updated version will always be available on this same page with its new effective date.",
+      footer: "Tabli · gs0ciety · Last updated: December 14, 2026"
+    }
+  };
+
+  function apply(lang) {
+    if (!LANGS[lang]) { lang = "es"; }
+    var dict = LANGS[lang];
+    for (var key in dict) {
+      var el = document.getElementById("t-" + key);
+      if (el) { el.innerHTML = dict[key]; }
+    }
+    document.documentElement.lang = lang;
+    document.title = dict.title;
+    var buttons = document.querySelectorAll(".langbar button");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].className = buttons[i].getAttribute("data-lang") === lang ? "active" : "";
+    }
+    try { localStorage.setItem("tabli-lang", lang); } catch (e) {}
+  }
+
+  var initial = "es";
+  try {
+    var param = new URLSearchParams(window.location.search).get("lang");
+    var stored = localStorage.getItem("tabli-lang");
+    var nav = (navigator.language || "es").substring(0, 2).toLowerCase();
+    initial = param || stored || (LANGS[nav] ? nav : "es");
+  } catch (e) {}
+  apply(initial);
+
+  var buttons = document.querySelectorAll(".langbar button");
+  for (var i = 0; i < buttons.length; i++) {
+    (function (b) {
+      b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
+    })(buttons[i]);
+  }
+})();
+</script>
 </body>
 </html>
